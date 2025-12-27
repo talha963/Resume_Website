@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Talha Habib | AI Engineer</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        slate: { 850: '#151e32', 900: '#0B0F19' }, 
+                        primary: { 400: '#2dd4bf', 500: '#14b8a6' }, 
+                        secondary: { 500: '#8b5cf6' } 
+                    },
+                    animation: {
+                        'cursor': 'cursor .75s step-end infinite',
+                    },
+                    keyframes: {
+                        cursor: {
+                            '0%, 100%': { borderColor: 'transparent' },
+                            '50%': { borderColor: '#2dd4bf' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Base Settings */
+        body {
+            background-color: #0B0F19;
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+
+        /* 1. SPOTLIGHT EFFECT GRID */
+        .spotlight-bg {
+            background-image: linear-gradient(to right, #1e293b 1px, transparent 1px),
+                              linear-gradient(to bottom, #1e293b 1px, transparent 1px);
+            background-size: 50px 50px;
+            mask-image: radial-gradient(circle 800px at var(--x) var(--y), black, transparent);
+            -webkit-mask-image: radial-gradient(circle 800px at var(--x) var(--y), black, transparent);
+        }
+
+        /* 2. GLASSMORPHISM */
+        .glass {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        /* 3. 3D TILT CARD */
+        .tilt-card {
+            transform-style: preserve-3d;
+            transform: perspective(1000px);
+        }
+        .tilt-inner {
+            transform: translateZ(20px);
+        }
+
+        /* 4. HOVER GLOW BORDERS */
+        .glow-border {
+            position: relative;
+        }
+        .glow-border::before {
+            content: "";
+            position: absolute;
+            inset: -1px;
+            border-radius: inherit;
+            padding: 1px;
+            background: linear-gradient(45deg, transparent 40%, #2dd4bf 50%, transparent 60%);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0.3;
+            transition: opacity 0.3s;
+        }
+        .glow-border:hover::before {
+            opacity: 1;
+        }
+
+        /* Utilities */
+        .text-gradient {
+            background: linear-gradient(to right, #2dd4bf, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body id="body">
+
+    <div class="fixed inset-0 z-0 opacity-20 pointer-events-none spotlight-bg" id="spotlight"></div>
+    
+    <div class="fixed top-[-10%] left-[-10%] w-[500px] h-[500px] bg-primary-500/10 rounded-full blur-[120px] pointer-events-none z-0"></div>
+    <div class="fixed bottom-[-10%] right-[-10%] w-[500px] h-[500px] bg-secondary-500/10 rounded-full blur-[120px] pointer-events-none z-0"></div>
+
+    <div class="relative z-10 max-w-6xl mx-auto px-6">
+
+        <nav class="sticky top-6 z-50 mb-20">
+            <div class="glass rounded-full px-6 py-4 flex justify-between items-center shadow-2xl shadow-black/50">
+                <div class="font-display font-bold text-xl tracking-tight text-white">TH<span class="text-primary-400">.</span></div>
+                
+                <div class="hidden md:flex gap-8 text-sm font-medium text-slate-400">
+                    <a href="#about" class="hover:text-primary-400 transition-colors">Stack</a>
+                    <a href="#projects" class="hover:text-primary-400 transition-colors">Work</a>
+                    <a href="#experience" class="hover:text-primary-400 transition-colors">Timeline</a>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    
+                    <a href="https://github.com/talha963" target="_blank" class="flex items-center gap-2 bg-slate-800 hover:bg-slate-700 text-white px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all border border-slate-600">
+                        <i data-lucide="github" class="w-3 h-3"></i> GitHub
+                    </a>
+
+                    <a href="https://www.linkedin.com/in/talha-habib-b562b4307/" target="_blank" class="flex items-center gap-2 bg-slate-800 hover:bg-slate-700 text-white px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all border border-slate-600">
+                        <i data-lucide="linkedin" class="w-3 h-3"></i> LinkedIn
+                    </a>
+
+                    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=tk706051@gmail.com" target="_blank" class="hidden md:flex items-center gap-2 bg-primary-500/10 hover:bg-primary-500/20 text-primary-400 px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all border border-primary-500/20">
+                        <i data-lucide="mail" class="w-3 h-3"></i> Contact
+                    </a>
+                </div>
+            </div>
+        </nav>
+
+        <header class="grid lg:grid-cols-2 gap-12 items-center min-h-[70vh] mb-24" id="about">
+            
+            <div class="space-y-6">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-800/50 border border-slate-700 text-primary-400 text-xs font-mono">
+                    <span class="w-2 h-2 rounded-full bg-primary-400 animate-pulse"></span>
+                    System Online
+                </div>
+                
+                <h1 class="font-display text-6xl md:text-8xl font-bold leading-tight text-white">
+                    Talha <br/> <span class="text-gradient">Habib</span>
+                </h1>
+                
+                <div class="font-mono text-slate-400 text-lg h-24">
+                    <span class="text-primary-500">➜</span> <span id="typewriter"></span><span class="animate-cursor border-r-2 border-primary-400 ml-1">&nbsp;</span>
+                </div>
+
+            </div>
+
+            <div class="relative flex justify-center lg:justify-end perspective-container" id="card-container">
+                <div class="tilt-card w-72 h-96 relative duration-100 ease-linear" id="tilt-card">
+                    
+                    <div class="absolute -inset-4 bg-gradient-to-tr from-primary-500 to-secondary-500 rounded-2xl blur-lg opacity-40"></div>
+                    
+                    <div class="absolute inset-0 bg-slate-900 border border-slate-700 rounded-2xl overflow-hidden flex flex-col items-center">
+                        
+                        <div class="absolute inset-0 bg-gradient-to-b from-primary-500/5 to-transparent"></div>
+
+                        <div class="w-full h-full relative z-10 flex flex-col items-center pt-10">
+                            
+                            <div class="w-48 h-48 rounded-full p-1 bg-gradient-to-tr from-primary-500 to-secondary-500 shadow-xl">
+                                <div class="w-full h-full rounded-full overflow-hidden border-4 border-slate-900 bg-slate-800">
+                                    
+                                    <img src="https://i.ibb.co/bjGXMrgq/2d2c22fb-48b2-437a-9e99-7434489cadab.jpg" 
+                                         onerror="this.src='https://api.dicebear.com/7.x/avataaars/svg?seed=Talha&backgroundColor=1e293b'" 
+                                         class="w-full h-full object-cover hover:scale-110 transition-transform duration-500" 
+                                         alt="Talha Habib">
+
+                                </div>
+                            </div>
+                            
+                            <div class="mt-10 tilt-inner text-center">
+                                <p class="text-slate-400 text-xs font-mono mb-2">Current Status</p>
+                                <div class="inline-flex items-center gap-2 bg-slate-800/80 backdrop-blur-md px-4 py-2 rounded-full border border-slate-600 shadow-lg">
+                                    <span class="w-2 h-2 bg-green-500 rounded-full animate-pulse shadow-[0_0_10px_rgba(34,197,94,0.5)]"></span>
+                                    <span class="text-xs font-bold text-white tracking-wide">Open to Work</span>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <section class="mb-32">
+            <h3 class="font-mono text-xs text-slate-500 mb-6 uppercase tracking-widest">Technical Expertise</h3>
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
+                <div class="glass p-4 rounded-xl flex flex-col items-center justify-center gap-2 hover:bg-white/5 transition group">
+                    <i data-lucide="code-2" class="text-primary-400 group-hover:scale-110 transition-transform"></i>
+                    <span class="font-display font-bold">C++</span>
+                </div>
+                <div class="glass p-4 rounded-xl flex flex-col items-center justify-center gap-2 hover:bg-white/5 transition group">
+                    <i data-lucide="file-code" class="text-blue-400 group-hover:scale-110 transition-transform"></i>
+                    <span class="font-display font-bold">Python</span>
+                </div>
+                <div class="glass p-4 rounded-xl flex flex-col items-center justify-center gap-2 hover:bg-white/5 transition group">
+                    <i data-lucide="brain-circuit" class="text-secondary-500 group-hover:scale-110 transition-transform"></i>
+                    <span class="font-display font-bold">ML/AI</span>
+                </div>
+                <div class="glass p-4 rounded-xl flex flex-col items-center justify-center gap-2 hover:bg-white/5 transition group">
+                    <i data-lucide="cpu" class="text-orange-400 group-hover:scale-110 transition-transform"></i>
+                    <span class="font-display font-bold">Physical AI</span>
+                </div>
+                <div class="glass p-4 rounded-xl flex flex-col items-center justify-center gap-2 hover:bg-white/5 transition group">
+                    <i data-lucide="terminal-square" class="text-yellow-400 group-hover:scale-110 transition-transform"></i>
+                    <span class="font-display font-bold">Assembly</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="mb-32">
+            <div class="flex items-end justify-between mb-12">
+                <div>
+                    <h2 class="font-display text-4xl font-bold text-white mb-2">Selected Work</h2>
+                    <p class="text-slate-400">Bridging software and hardware.</p>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="glass rounded-2xl p-6 glow-border group relative overflow-hidden">
+                    <div class="absolute top-0 right-0 p-4 opacity-50 group-hover:opacity-100 transition-opacity">
+                        <i data-lucide="arrow-up-right" class="w-5 h-5 text-white"></i>
+                    </div>
+                    <div class="h-10 w-10 bg-primary-500/10 rounded-lg flex items-center justify-center mb-6 text-primary-400">
+                        <i data-lucide="radio"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-white mb-2">RFID Attendance Robot</h3>
+                    <p class="text-slate-400 text-sm mb-6 leading-relaxed">
+                        IoT-based RC Car that marks attendance autonomously using RFID cards. A blend of physical hardware control and software logic.
+                    </p>
+                    <div class="flex gap-2 text-xs font-mono text-slate-500 uppercase">
+                        <span>IoT</span> • <span>Robotics</span> • <span>Nov 2025</span>
+                    </div>
+                </div>
+
+                <div class="glass rounded-2xl p-6 glow-border group relative overflow-hidden">
+                    <div class="absolute top-0 right-0 p-4 opacity-50 group-hover:opacity-100 transition-opacity">
+                        <i data-lucide="arrow-up-right" class="w-5 h-5 text-white"></i>
+                    </div>
+                    <div class="h-10 w-10 bg-secondary-500/10 rounded-lg flex items-center justify-center mb-6 text-secondary-500">
+                        <i data-lucide="gamepad-2"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-white mb-2">Rush Hour</h3>
+                    <p class="text-slate-400 text-sm mb-6 leading-relaxed">
+                        High-speed traffic dodging game developed entirely in <strong>Assembly Language</strong>. Features direct video memory manipulation and optimized register usage for raw performance.
+                    </p>
+                    <div class="flex gap-2 text-xs font-mono text-slate-500 uppercase">
+                        <span>Assembly</span> • <span>Low Level</span> • <span>May 2025</span>
+                    </div>
+                </div>
+
+                <div class="glass rounded-2xl p-6 glow-border group relative overflow-hidden">
+                    <div class="absolute top-0 right-0 p-4 opacity-50 group-hover:opacity-100 transition-opacity">
+                        <i data-lucide="arrow-up-right" class="w-5 h-5 text-white"></i>
+                    </div>
+                    <div class="h-10 w-10 bg-blue-500/10 rounded-lg flex items-center justify-center mb-6 text-blue-400">
+                        <i data-lucide="database"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-white mb-2">Movies Manager</h3>
+                    <p class="text-slate-400 text-sm mb-6 leading-relaxed">
+                        Data structure optimization project handling 5000+ entries. Implemented advanced search and sort algorithms for speed.
+                    </p>
+                    <div class="flex gap-2 text-xs font-mono text-slate-500 uppercase">
+                        <span>DSA</span> • <span>Oct 2024</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="experience" class="mb-32 grid md:grid-cols-2 gap-16">
+            
+            <div>
+                <h3 class="font-display text-2xl font-bold text-white mb-8 flex items-center gap-3">
+                    <i data-lucide="graduation-cap" class="text-primary-400"></i> Education
+                </h3>
+                <div class="relative border-l border-slate-800 space-y-12 ml-3 pl-8">
+                    <div class="relative">
+                        <span class="absolute -left-[37px] top-1 h-4 w-4 rounded-full bg-slate-900 border-2 border-primary-400"></span>
+                        <h4 class="text-lg font-bold text-white">FAST NUCES</h4>
+                        <p class="text-primary-400 text-sm font-mono mb-2">BS Artificial Intelligence • 2024 - 2028</p>
+                        <p class="text-slate-500 text-sm">Focusing on core computing, algorithms, and intelligent systems design.</p>
+                    </div>
+                    <div class="relative">
+                        <span class="absolute -left-[37px] top-1 h-4 w-4 rounded-full bg-slate-900 border-2 border-slate-600"></span>
+                        <h4 class="text-lg font-bold text-white">Punjab Group of Colleges</h4>
+                        <p class="text-slate-400 text-sm font-mono mb-2">ICS • 2022 - 2024</p>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <h3 class="font-display text-2xl font-bold text-white mb-8 flex items-center gap-3">
+                    <i data-lucide="briefcase" class="text-secondary-500"></i> Experience
+                </h3>
+                <div class="relative border-l border-slate-800 space-y-12 ml-3 pl-8">
+                    <div class="relative">
+                        <span class="absolute -left-[37px] top-1 h-4 w-4 rounded-full bg-slate-900 border-2 border-secondary-500"></span>
+                        <h4 class="text-lg font-bold text-white">Ambassador</h4>
+                        <p class="text-secondary-400 text-sm font-mono mb-2">Bizztech • April 2025</p>
+                        <p class="text-slate-500 text-sm">Represented the organization to promote innovation and tech entrepreneurship.</p>
+                    </div>
+                    <div class="relative">
+                        <span class="absolute -left-[37px] top-1 h-4 w-4 rounded-full bg-slate-900 border-2 border-slate-600"></span>
+                        <h4 class="text-lg font-bold text-white">Volunteer</h4>
+                        <p class="text-slate-400 text-sm font-mono mb-2">Community Service • Mar 2025</p>
+                        <p class="text-slate-500 text-sm">Digitalizing small businesses and guiding owners into the modern digital world.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="border-t border-slate-800 py-12 flex flex-col md:flex-row justify-between items-center text-slate-500 text-sm">
+            <p>&copy; 2025 Talha Habib.</p>
+            <div class="flex gap-6 mt-4 md:mt-0">
+                <a href="https://mail.google.com/mail/?view=cm&fs=1&to=tk706051@gmail.com" target="_blank" class="hover:text-primary-400 transition-colors">Email</a>
+                <span class="hover:text-primary-400 transition-colors cursor-default">+92 330 5836993</span>
+            </div>
+        </footer>
+
+    </div>
+
+    <script>
+        // 1. Initialize Icons
+        lucide.createIcons();
+
+        // 2. Spotlight Effect
+        const spotlight = document.getElementById('spotlight');
+        document.addEventListener('mousemove', (e) => {
+            spotlight.style.setProperty('--x', `${e.clientX}px`);
+            spotlight.style.setProperty('--y', `${e.clientY}px`);
+        });
+
+        // 3. Typewriter Effect
+        const textElement = document.getElementById('typewriter');
+        const phrases = [
+            "AI Student @ FAST NUCES",
+            "C++ & Python Developer",
+            "Building Intelligent Systems"
+        ];
+        let phraseIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        let typeSpeed = 100;
+
+        function type() {
+            const currentPhrase = phrases[phraseIndex];
+            
+            if (isDeleting) {
+                textElement.innerText = currentPhrase.substring(0, charIndex - 1);
+                charIndex--;
+                typeSpeed = 50; 
+            } else {
+                textElement.innerText = currentPhrase.substring(0, charIndex + 1);
+                charIndex++;
+                typeSpeed = 100;
+            }
+
+            if (!isDeleting && charIndex === currentPhrase.length) {
+                isDeleting = true;
+                typeSpeed = 2000; // Pause at end
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                phraseIndex = (phraseIndex + 1) % phrases.length;
+                typeSpeed = 500;
+            }
+
+            setTimeout(type, typeSpeed);
+        }
+        type();
+
+        // 4. 3D Tilt Effect for Hero Card
+        const card = document.getElementById('tilt-card');
+        const container = document.getElementById('card-container');
+
+        container.addEventListener('mousemove', (e) => {
+            const rect = container.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            
+            // Calculate rotation (center is 0)
+            const xPct = x / rect.width;
+            const yPct = y / rect.height;
+            
+            const rotateX = (0.5 - yPct) * 20; // -10 to 10 deg
+            const rotateY = (xPct - 0.5) * 20; 
+
+            card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+        });
+
+        container.addEventListener('mouseleave', () => {
+            card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg)`;
+        });
+
+    </script>
+</body>
+</html>
